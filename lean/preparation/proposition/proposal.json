@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A labelled pure-state ensemble is a family of unit vectors $\\phi_1,\\dots,\\phi_m\\in\\mathbb C^{d_1}$, with Gram matrix $G_{ij}=\\langle\\phi_i|\\phi_j\\rangle$. A POVM with $r$ outcomes ($r>0$) is a family of PSD matrices $M_1,\\dots,M_r$ summing to the identity; its statistics are $\\langle\\phi_i|M_o|\\phi_i\\rangle$. Let $\\psi_1,\\dots,\\psi_m\\in\\mathbb C^{d_2}$ be another family with $\\langle\\phi_i|\\phi_j\\rangle=\\langle\\psi_i|\\psi_j\\rangle$ for all $i,j$; the dimensions $d_1,d_2$ may differ. Then (a) for every $r>0$ and every $r$-outcome POVM $M$ on $\\mathbb C^{d_1}$ there is an $r$-outcome POVM $N$ on $\\mathbb C^{d_2}$ with $\\langle\\phi_i|M_o|\\phi_i\\rangle=\\langle\\psi_i|N_o|\\psi_i\\rangle$ for all $i,o$ (and symmetrically with roles swapped); (b) for every prior vector $\\eta$ (nonnegative, summing to 1) the optimal minimum-error successes $\\max_M\\sum_i\\eta_i\\langle\\phi_i|M_i|\\phi_i\\rangle$ coincide for the two ensembles.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\n/-- A POVM on `ℂ^d` with outcome set `ι`: positive semidefinite effects summing to `I`. -/\ndef IsPOVM {d ι : Type} [Fintype d] [DecidableEq d] [Fintype ι]\n    (M : ι → Matrix d d ℂ) : Prop :=\n  (∀ o, (M o).PosSemidef) ∧ ∑ o, M o = 1\n\n/-- `⟨v| A |v⟩` (real part; real anyway for positive semidefinite `A`). -/\nnoncomputable def expect {d : Type} [Fintype d] (v : d → ℂ) (A : Matrix d d ℂ) : ℝ :=\n  (star v ⬝ᵥ (A *ᵥ v)).re\n\n/-- Success probability `∑_i η_i ⟨φ_i|M_i|φ_i⟩`. -/\nnoncomputable def succProb {m : ℕ} {d : Type} [Fintype d] (η : Fin m → ℝ)\n    (φ : Fin m → d → ℂ) (M : Fin m → Matrix d d ℂ) : ℝ :=\n  ∑ i, η i * expect (φ i) (M i)\n\n/-- Optimal minimum-error success: the maximum over all POVMs. -/\nnoncomputable def optSucc {m : ℕ} {d : Type} [Fintype d] [DecidableEq d] (η : Fin m → ℝ)\n    (φ : Fin m → d → ℂ) : ℝ :=\n  sSup {s | ∃ M : Fin m → Matrix d d ℂ, IsPOVM M ∧ s = succProb η φ M}\n\n/-- Lemma (Gram): labelled pure-state ensembles `φ` (in `ℂ^{d₁}`) and `ψ` (in `ℂ^{d₂}`)\nwith identical Gram matrices have the same attainable measurement probabilities, and the\nsame optimal minimum-error success for any fixed priors. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (d₁ d₂ : Type) [Fintype d₁] [DecidableEq d₁] [Fintype d₂] [DecidableEq d₂]\n    (φ : Fin m → d₁ → ℂ) (ψ : Fin m → d₂ → ℂ),\n    (∀ i, star (φ i) ⬝ᵥ φ i = 1) →\n    (∀ i j, star (φ i) ⬝ᵥ φ j = star (ψ i) ⬝ᵥ ψ j) →\n    (∀ r : ℕ, 0 < r → ∀ M : Fin r → Matrix d₁ d₁ ℂ, IsPOVM M →\n      ∃ N : Fin r → Matrix d₂ d₂ ℂ, IsPOVM N ∧\n        ∀ i o, expect (ψ i) (N o) = expect (φ i) (M o)) ∧\n    (∀ η : Fin m → ℝ, (∀ i, 0 ≤ η i) → ∑ i, η i = 1 → optSucc η φ = optSucc η ψ)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-185b7d6fd43c1ec25be67c6c7171750f8971041b",
+  "reading": {
+    "en": {
+      "contribution": "Equal Gram matrices give a unitary (isometric) identification of the spans of the two families. A POVM on the ambient space is compressed to the span, transported across the isometry, and extended to the other space by adding a complementary effect. The outcome statistics are unchanged, and applying this in both directions gives equal optimal successes.",
+      "credit": "Stated and proved in the note by Haobo Ma and Wenlin Zhang as a standard Gram-matrix argument.",
+      "motivation": "Every reduction in the note (the flat family, weak averaging, unambiguous discrimination, ancillas) replaces one ensemble by another with the same Gram matrix. This lemma makes that replacement legitimate.",
+      "statement": "A labelled pure-state ensemble is a family of unit vectors $\\phi_1,\\dots,\\phi_m\\in\\mathbb C^{d_1}$, with Gram matrix $G_{ij}=\\langle\\phi_i|\\phi_j\\rangle$. A POVM with $r$ outcomes ($r>0$) is a family of PSD matrices $M_1,\\dots,M_r$ summing to the identity; its statistics are $\\langle\\phi_i|M_o|\\phi_i\\rangle$. Let $\\psi_1,\\dots,\\psi_m\\in\\mathbb C^{d_2}$ be another family with $\\langle\\phi_i|\\phi_j\\rangle=\\langle\\psi_i|\\psi_j\\rangle$ for all $i,j$; the dimensions $d_1,d_2$ may differ. Then (a) for every $r>0$ and every $r$-outcome POVM $M$ on $\\mathbb C^{d_1}$ there is an $r$-outcome POVM $N$ on $\\mathbb C^{d_2}$ with $\\langle\\phi_i|M_o|\\phi_i\\rangle=\\langle\\psi_i|N_o|\\psi_i\\rangle$ for all $i,o$ (and symmetrically with roles swapped); (b) for every prior vector $\\eta$ (nonnegative, summing to 1) the optimal minimum-error successes $\\max_M\\sum_i\\eta_i\\langle\\phi_i|M_i|\\phi_i\\rangle$ coincide for the two ensembles.",
+      "title": "Equal Gram matrices give equal attainable measurement statistics"
+    },
+    "zh": {
+      "contribution": "Gram 矩阵相同意味着两族向量的张成空间之间存在酉（等距）对应。将环境空间上的 POVM 压缩到张成空间，经等距搬运，再添加补效应扩张到另一空间。结果统计保持不变；双向应用即得最优成功概率相等。",
+      "credit": "由 Haobo Ma 和 Wenlin Zhang 在该文中作为标准的 Gram 矩阵论证陈述并证明。",
+      "motivation": "该文中的所有约化（平坦族、弱平均、无歧义判别、辅助系统）都是把一个系综换成具有相同 Gram 矩阵的另一个系综，本引理使这种替换合法。",
+      "statement": "带标记的纯态系综是 $\\mathbb C^{d_1}$ 中的单位向量族 $\\phi_1,\\dots,\\phi_m$，其 Gram 矩阵为 $G_{ij}=\\langle\\phi_i|\\phi_j\\rangle$。具有 $r$ 个结果（$r>0$）的 POVM 是和为单位阵的半正定矩阵族 $M_1,\\dots,M_r$，其统计量为 $\\langle\\phi_i|M_o|\\phi_i\\rangle$。设 $\\psi_1,\\dots,\\psi_m\\in\\mathbb C^{d_2}$ 是另一族向量，满足对所有 $i,j$ 有 $\\langle\\phi_i|\\phi_j\\rangle=\\langle\\psi_i|\\psi_j\\rangle$；维数 $d_1,d_2$ 可以不同。则 (a) 对每个 $r>0$ 及 $\\mathbb C^{d_1}$ 上每个 $r$ 结果 POVM $M$，存在 $\\mathbb C^{d_2}$ 上的 $r$ 结果 POVM $N$，使对所有 $i,o$ 有 $\\langle\\phi_i|M_o|\\phi_i\\rangle=\\langle\\psi_i|N_o|\\psi_i\\rangle$（交换角色亦然）；(b) 对每个先验向量 $\\eta$（非负且和为 1），两个系综的最优最小错误成功概率 $\\max_M\\sum_i\\eta_i\\langle\\phi_i|M_i|\\phi_i\\rangle$ 相等。",
+      "title": "Gram 矩阵相同则可达测量统计相同"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-222540-4856-EqualGramMatricesGiveEqualAttainableMeasurementStatistics",
+  "review_scope": {
+    "boundary_cases": "Outcome sets must be nonempty ($r>0$); a POVM with zero outcomes only exists in dimension $0$. Ambient dimensions may differ, including dimensions exceeding the span.",
+    "correspondence": {
+      "conclusion": "Every measurement statistics table attainable on one ensemble is attainable on the other (the converse is the same statement with roles swapped), and the optimal minimum-error successes coincide for every prior vector.",
+      "correspondence": "Equal Gram matrices are encoded as `star (φ i) ⬝ᵥ φ j = star (ψ i) ⬝ᵥ ψ j` for all i, j. Normalization is assumed for φ only, and it transfers to ψ through the diagonal. 'Same attainable measurement probabilities' becomes: every finite POVM on φ's space has a POVM on ψ's space giving the same ⟨ψ_i|N_o|ψ_i⟩ = ⟨φ_i|M_o|φ_i⟩. The converse direction follows because φ and ψ are universally quantified symmetrically. The optimal-success equality is stated for every probability vector η, which is the 'any fixed priors' of Lemma lem:gram, and ambient dimensions may differ as the proof allows.",
+      "definitions": "A labelled pure-state ensemble is a family $\\phi_1,\\dots,\\phi_m$ of unit vectors in a finite-dimensional space $\\mathbb C^{d}$. Its Gram matrix is $G_{ij}=\\langle\\phi_i\\mid\\phi_j\\rangle$. A POVM with outcome set of size $r$ is a family of PSD matrices summing to $I$; outcome probabilities are $\\bra{\\phi_i}M_o\\ket{\\phi_i}$. Optimal minimum-error success for priors $\\eta$ is $\\max_M\\sum_i\\eta_i\\bra{\\phi_i}M_i\\ket{\\phi_i}$.",
+      "hypotheses": "$\\langle\\phi_i\\mid\\phi_j\\rangle=\\langle\\psi_i\\mid\\psi_j\\rangle$ for all $i,j$; states normalized (pure states). Priors nonnegative and summing to one.",
+      "reviewer": "site-review-v0LnRMezGMk2MmkkBLL-LUsP8SU5_IrgRi3KTLm7PII",
+      "scope": "Original curated target direct-803a23855c9bcb388d13250b / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "A labelled pure-state ensemble is a family of unit vectors $\\phi_1,\\dots,\\phi_m\\in\\mathbb C^{d_1}$, with Gram matrix $G_{ij}=\\langle\\phi_i|\\phi_j\\rangle$. A POVM with $r$ outcomes ($r>0$) is a family of PSD matrices $M_1,\\dots,M_r$ summing to the identity; its statistics are $\\langle\\phi_i|M_o|\\phi_i\\rangle$. Let $\\psi_1,\\dots,\\psi_m\\in\\mathbb C^{d_2}$ be another family with $\\langle\\phi_i|\\phi_j\\rangle=\\langle\\psi_i|\\psi_j\\rangle$ for all $i,j$; the dimensions $d_1,d_2$ may differ. Then (a) for every $r>0$ and every $r$-outcome POVM $M$ on $\\mathbb C^{d_1}$ there is an $r$-outcome POVM $N$ on $\\mathbb C^{d_2}$ with $\\langle\\phi_i|M_o|\\phi_i\\rangle=\\langle\\psi_i|N_o|\\psi_i\\rangle$ for all $i,o$ (and symmetrically with roles swapped); (b) for every prior vector $\\eta$ (nonnegative, summing to 1) the optimal minimum-error successes $\\max_M\\sum_i\\eta_i\\langle\\phi_i|M_i|\\phi_i\\rangle$ coincide for the two ensembles."
+    },
+    "dependencies": "Finite-dimensional linear algebra: isometries between spans with equal Gram matrices, compression of POVMs to a subspace.",
+    "domains": "$m\\in\\mathbb N$; finite index types $d_1,d_2$ (ambient dimensions, possibly different); $\\phi_i\\in\\mathbb C^{d_1}$, $\\psi_i\\in\\mathbb C^{d_2}$; $r\\in\\mathbb N$; priors $\\eta\\in\\mathbb R^m$.",
+    "nonvacuity": "Used in the source with $D_k$, $D_{n-k}$, $A_t$ (identical Gram matrices $\\frac23I+\\frac13J$ for $n=3$, $\\theta=\\pi/4$), and with $B e_i$ in $\\mathbb C^n$, $B=\\sqrt G$.",
+    "preparer": "site-publication-185b7d6fd43c1ec25be67c6c7171750f8971041b",
+    "reviewer": "site-review-v0LnRMezGMk2MmkkBLL-LUsP8SU5_IrgRi3KTLm7PII",
+    "source_sha256": "48e377ec422f86ab01ddf941b7f159c7d962e4a478485644a2c80ffff17becae",
+    "target_digest": "8087730aa7dcb4c6231314649b7464e5c362323bda0b84be0370c808595e9fc3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 82–84",
+    "path": "README.md",
+    "prior_credit": "Stated and proved in the note by Haobo Ma and Wenlin Zhang as a standard Gram-matrix argument.",
+    "revision": "185b7d6fd43c1ec25be67c6c7171750f8971041b",
+    "sha256": "48e377ec422f86ab01ddf941b7f159c7d962e4a478485644a2c80ffff17becae"
+  },
+  "source_digest": "48e377ec422f86ab01ddf941b7f159c7d962e4a478485644a2c80ffff17becae",
+  "sources": {
+    "README.md": {
+      "sha256": "48e377ec422f86ab01ddf941b7f159c7d962e4a478485644a2c80ffff17becae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\n/-- A POVM on `ℂ^d` with outcome set `ι`: positive semidefinite effects summing to `I`. -/\ndef IsPOVM {d ι : Type} [Fintype d] [DecidableEq d] [Fintype ι]\n    (M : ι → Matrix d d ℂ) : Prop :=\n  (∀ o, (M o).PosSemidef) ∧ ∑ o, M o = 1\n\n/-- `⟨v| A |v⟩` (real part; real anyway for positive semidefinite `A`). -/\nnoncomputable def expect {d : Type} [Fintype d] (v : d → ℂ) (A : Matrix d d ℂ) : ℝ :=\n  (star v ⬝ᵥ (A *ᵥ v)).re\n\n/-- Success probability `∑_i η_i ⟨φ_i|M_i|φ_i⟩`. -/\nnoncomputable def succProb {m : ℕ} {d : Type} [Fintype d] (η : Fin m → ℝ)\n    (φ : Fin m → d → ℂ) (M : Fin m → Matrix d d ℂ) : ℝ :=\n  ∑ i, η i * expect (φ i) (M i)\n\n/-- Optimal minimum-error success: the maximum over all POVMs. -/\nnoncomputable def optSucc {m : ℕ} {d : Type} [Fintype d] [DecidableEq d] (η : Fin m → ℝ)\n    (φ : Fin m → d → ℂ) : ℝ :=\n  sSup {s | ∃ M : Fin m → Matrix d d ℂ, IsPOVM M ∧ s = succProb η φ M}\n\n/-- Lemma (Gram): labelled pure-state ensembles `φ` (in `ℂ^{d₁}`) and `ψ` (in `ℂ^{d₂}`)\nwith identical Gram matrices have the same attainable measurement probabilities, and the\nsame optimal minimum-error success for any fixed priors. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (d₁ d₂ : Type) [Fintype d₁] [DecidableEq d₁] [Fintype d₂] [DecidableEq d₂]\n    (φ : Fin m → d₁ → ℂ) (ψ : Fin m → d₂ → ℂ),\n    (∀ i, star (φ i) ⬝ᵥ φ i = 1) →\n    (∀ i j, star (φ i) ⬝ᵥ φ j = star (ψ i) ⬝ᵥ ψ j) →\n    (∀ r : ℕ, 0 < r → ∀ M : Fin r → Matrix d₁ d₁ ℂ, IsPOVM M →\n      ∃ N : Fin r → Matrix d₂ d₂ ℂ, IsPOVM N ∧\n        ∀ i o, expect (ψ i) (N o) = expect (φ i) (M o)) ∧\n    (∀ η : Fin m → ℝ, (∀ i, 0 ≤ η i) → ∑ i, η i = 1 → optSucc η φ = optSucc η ψ)\n",
+    "state": "preparing",
+    "target_digest": "8087730aa7dcb4c6231314649b7464e5c362323bda0b84be0370c808595e9fc3"
+  },
+  "target_id": "proposition"
+}
