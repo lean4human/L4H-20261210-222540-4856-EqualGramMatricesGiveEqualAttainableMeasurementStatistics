@@ -24,6 +24,30 @@
           "value": "该文中的所有约化（平坦族、弱平均、无歧义判别、辅助系统）都是把一个系综换成具有相同 Gram 矩阵的另一个系综，本引理使这种替换合法。\n\nGram 矩阵相同意味着两族向量的张成空间之间存在酉（等距）对应。将环境空间上的 POVM 压缩到张成空间，经等距搬运，再添加补效应扩张到另一空间。结果统计保持不变；双向应用即得最优成功概率相等。"
         }
       },
+      "review": {
+        "boundary_cases": "Outcome sets must be nonempty ($r>0$); a POVM with zero outcomes only exists in dimension $0$. Ambient dimensions may differ, including dimensions exceeding the span.",
+        "correspondence": {
+          "conclusion": "Every measurement statistics table attainable on one ensemble is attainable on the other (the converse is the same statement with roles swapped), and the optimal minimum-error successes coincide for every prior vector.",
+          "correspondence": "Equal Gram matrices are encoded as `star (φ i) ⬝ᵥ φ j = star (ψ i) ⬝ᵥ ψ j` for all i, j. Normalization is assumed for φ only, and it transfers to ψ through the diagonal. 'Same attainable measurement probabilities' becomes: every finite POVM on φ's space has a POVM on ψ's space giving the same ⟨ψ_i|N_o|ψ_i⟩ = ⟨φ_i|M_o|φ_i⟩. The converse direction follows because φ and ψ are universally quantified symmetrically. The optimal-success equality is stated for every probability vector η, which is the 'any fixed priors' of Lemma lem:gram, and ambient dimensions may differ as the proof allows.",
+          "definitions": "A labelled pure-state ensemble is a family $\\phi_1,\\dots,\\phi_m$ of unit vectors in a finite-dimensional space $\\mathbb C^{d}$. Its Gram matrix is $G_{ij}=\\langle\\phi_i\\mid\\phi_j\\rangle$. A POVM with outcome set of size $r$ is a family of PSD matrices summing to $I$; outcome probabilities are $\\bra{\\phi_i}M_o\\ket{\\phi_i}$. Optimal minimum-error success for priors $\\eta$ is $\\max_M\\sum_i\\eta_i\\bra{\\phi_i}M_i\\ket{\\phi_i}$.",
+          "hypotheses": "$\\langle\\phi_i\\mid\\phi_j\\rangle=\\langle\\psi_i\\mid\\psi_j\\rangle$ for all $i,j$; states normalized (pure states). Priors nonnegative and summing to one.",
+          "reviewer": "site-review-v0LnRMezGMk2MmkkBLL-LUsP8SU5_IrgRi3KTLm7PII",
+          "scope": "Original curated target direct-803a23855c9bcb388d13250b / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "A labelled pure-state ensemble is a family of unit vectors $\\phi_1,\\dots,\\phi_m\\in\\mathbb C^{d_1}$, with Gram matrix $G_{ij}=\\langle\\phi_i|\\phi_j\\rangle$. A POVM with $r$ outcomes ($r>0$) is a family of PSD matrices $M_1,\\dots,M_r$ summing to the identity; its statistics are $\\langle\\phi_i|M_o|\\phi_i\\rangle$. Let $\\psi_1,\\dots,\\psi_m\\in\\mathbb C^{d_2}$ be another family with $\\langle\\phi_i|\\phi_j\\rangle=\\langle\\psi_i|\\psi_j\\rangle$ for all $i,j$; the dimensions $d_1,d_2$ may differ. Then (a) for every $r>0$ and every $r$-outcome POVM $M$ on $\\mathbb C^{d_1}$ there is an $r$-outcome POVM $N$ on $\\mathbb C^{d_2}$ with $\\langle\\phi_i|M_o|\\phi_i\\rangle=\\langle\\psi_i|N_o|\\psi_i\\rangle$ for all $i,o$ (and symmetrically with roles swapped); (b) for every prior vector $\\eta$ (nonnegative, summing to 1) the optimal minimum-error successes $\\max_M\\sum_i\\eta_i\\langle\\phi_i|M_i|\\phi_i\\rangle$ coincide for the two ensembles."
+        },
+        "dependencies": "Finite-dimensional linear algebra: isometries between spans with equal Gram matrices, compression of POVMs to a subspace.",
+        "domains": "$m\\in\\mathbb N$; finite index types $d_1,d_2$ (ambient dimensions, possibly different); $\\phi_i\\in\\mathbb C^{d_1}$, $\\psi_i\\in\\mathbb C^{d_2}$; $r\\in\\mathbb N$; priors $\\eta\\in\\mathbb R^m$.",
+        "evidence": {
+          "audit_sha256": "bda968c56aa60e93007eec917690ea340072d665c760e51c23efc4f6d11ea2c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ae471d4a3e4261532c5a6f4a8abfc405e222fd6f149683fc44975c9f17d3aa3"
+        },
+        "nonvacuity": "Used in the source with $D_k$, $D_{n-k}$, $A_t$ (identical Gram matrices $\\frac23I+\\frac13J$ for $n=3$, $\\theta=\\pi/4$), and with $B e_i$ in $\\mathbb C^n$, $B=\\sqrt G$.",
+        "preparer": "site-publication-185b7d6fd43c1ec25be67c6c7171750f8971041b",
+        "reviewer": "site-review-v0LnRMezGMk2MmkkBLL-LUsP8SU5_IrgRi3KTLm7PII",
+        "source_sha256": "48e377ec422f86ab01ddf941b7f159c7d962e4a478485644a2c80ffff17becae",
+        "target_digest": "8087730aa7dcb4c6231314649b7464e5c362323bda0b84be0370c808595e9fc3"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "185b7d6fd43c1ec25be67c6c7171750f8971041b",
         "sha256": "48e377ec422f86ab01ddf941b7f159c7d962e4a478485644a2c80ffff17becae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8087730aa7dcb4c6231314649b7464e5c362323bda0b84be0370c808595e9fc3"
     }
   }
